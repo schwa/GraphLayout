@@ -207,3 +207,130 @@ Notes:
 - elkjs can serve as a reference to compare output against.
 
 ---
+
+## 13: .gitignore does not ignore .swiftpm and .xcb-cache.json
+
++++
+status: open
+priority: low
+kind: task
+labels: effort:xs, publish-readiness
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:14Z
++++
+
+Both show up as untracked files.
+
+---
+
+## 14: README is only a title
+
++++
+status: open
+priority: medium
+kind: documentation
+labels: effort:s, publish-readiness
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:14Z
++++
+
+README.md has no pitch, features, requirements (macOS 15, Swift 6), installation snippet, usage example, documentation link, or license section.
+
+- `2026-12-03T17:48:14Z`: Related: #20 (release tag) — installation snippet needs a real from: version.
+
+---
+
+## 15: Most public symbols lack doc comments
+
++++
+status: open
+priority: medium
+kind: documentation
+labels: effort:m, publish-readiness
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:14Z
++++
+
+Roughly 64 public declarations have no /// summary. Main types (LayeredLayout, LayoutGraph, GraphGeometry, GraphLayoutAlgorithm) have no overview or example.
+
+---
+
+## 16: DocC build cannot be checked
+
++++
+status: open
+priority: low
+kind: task
+labels: effort:xs, publish-readiness
+depends: 15
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:14Z
++++
+
+swift package generate-documentation fails: the swift-docc-plugin dependency is missing, so DocC warnings cannot be checked.
+
+---
+
+## 17: No SwiftLint config; 219 violations with default rules
+
++++
+status: open
+priority: medium
+kind: task
+labels: effort:m, publish-readiness
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:14Z
++++
+
+There is no .swiftlint.yml. swiftlint lint --strict reports 219 violations with default rules (identifier_name for x/y, line_length, etc.).
+
+---
+
+## 18: No CI workflow
+
++++
+status: open
+priority: medium
+kind: task
+labels: effort:xs, publish-readiness
+depends: 17
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:14Z
++++
+
+There is no .github/workflows/swift.yml; project ci check reports it missing.
+
+---
+
+## 19: No DocC hosting or Swift Package Index config
+
++++
+status: open
+priority: low
+kind: task
+labels: effort:s, publish-readiness, deferred
+depends: 16
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:28Z
++++
+
+There is no docc.yml, docc-check.yml, or .spi.yml.
+
+---
+
+## 20: No release tag
+
++++
+status: open
+priority: low
+kind: task
+labels: effort:xs, publish-readiness
+created: 2026-12-03T17:47:29Z
+updated: 2026-12-03T17:48:14Z
++++
+
+The repo has no version tag, so a from: version in a Package.swift dependency cannot resolve.
+
+- `2026-12-03T17:48:14Z`: Related: #14 (README installation snippet).
+
+---
