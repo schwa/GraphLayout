@@ -17,7 +17,7 @@ extension LayeredGraph {
         var graph = LayeredGraph()
         graph.realNodeCount = extents.count
         for extent in extents {
-            _ = graph.addNode(.real, width: extent.rank, height: extent.order, layer: 0)
+            _ = graph.addNode(.real, layer: 0, width: extent.rank, height: extent.order)
         }
         graph.routes = Array(repeating: [], count: edges.count)
 
@@ -82,8 +82,10 @@ extension LayeredGraph {
             return (node, graph.addPort(node: node, side: .west, offset: 0), graph.addPort(node: node, side: .east, offset: 0))
         }
         for (edgeIndex, (inputIndex, edge)) in validEdges.enumerated() {
-            let sourcePort = outputPorts[edge.source][edge.sourcePort ?? -1]!
-            let targetPort = inputPorts[edge.target][edge.targetPort ?? -1]!
+            guard let sourcePort = outputPorts[edge.source][edge.sourcePort ?? -1],
+                  let targetPort = inputPorts[edge.target][edge.targetPort ?? -1] else {
+                continue
+            }
             if !reversed.contains(edgeIndex) {
                 var steps: [RouteStep] = []
                 var previous = sourcePort
@@ -115,13 +117,13 @@ extension LayeredGraph {
 
         // Drop empty layers.
         let used = Set(graph.nodes.map(\.layer)).sorted()
-        var remap: [Int: Int] = [:]
+        var remap = Array(repeating: 0, count: (used.last ?? -1) + 1)
         for (index, value) in used.enumerated() {
             remap[value] = index
         }
         graph.layers = Array(repeating: [], count: used.count)
         for node in graph.nodes.indices {
-            graph.nodes[node].layer = remap[graph.nodes[node].layer]!
+            graph.nodes[node].layer = remap[graph.nodes[node].layer]
             graph.layers[graph.nodes[node].layer].append(node)
         }
         graph.buildAdjacency()

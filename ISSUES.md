@@ -274,15 +274,18 @@ swift package generate-documentation fails: the swift-docc-plugin dependency is 
 ## 17: No SwiftLint config; 219 violations with default rules
 
 +++
-status: open
+status: closed
 priority: medium
 kind: task
 labels: effort:m, publish-readiness
 created: 2026-12-03T17:47:29Z
-updated: 2026-12-03T17:48:14Z
+updated: 2026-12-03T17:53:47Z
+closed: 2026-12-03T17:53:47Z
 +++
 
 There is no .swiftlint.yml. swiftlint lint --strict reports 219 violations with default rules (identifier_name for x/y, line_length, etc.).
+
+- `2026-12-03T17:53:47Z`: Added .swiftlint.yml (only_rules from SwiftECS, disabled rules commented with counts; missing_docs deferred to #15) and Tests/.swiftlint.yml; fixed remaining violations.
 
 ---
 

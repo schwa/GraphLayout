@@ -1,6 +1,6 @@
 import Foundation
-import Testing
 @testable import GraphLayout
+import Testing
 
 func svg<ID: Hashable>(_ layout: GraphGeometry<ID>, label: (ID) -> String) -> String {
     let margin = 20.0

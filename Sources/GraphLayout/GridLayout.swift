@@ -25,11 +25,11 @@ public struct GridLayout: GraphLayoutAlgorithm, Sendable {
         }
         var columnStarts = [0.0]
         for width in columnWidths.dropLast() {
-            columnStarts.append(columnStarts.last! + width + spacing)
+            columnStarts.append(columnStarts[columnStarts.count - 1] + width + spacing)
         }
         var rowStarts = [0.0]
         for height in rowHeights.dropLast() {
-            rowStarts.append(rowStarts.last! + height + spacing)
+            rowStarts.append(rowStarts[rowStarts.count - 1] + height + spacing)
         }
         let centers = (0..<count).map { index in
             let column = index % columnCount

@@ -175,7 +175,7 @@ struct CrossingMinimizer {
         }
         graph.layers = bestLayers
         updatePositions()
-        if greedySwitch && bestCrossings > 0 {
+        if greedySwitch, bestCrossings > 0 {
             runGreedySwitch()
         }
         return graph

@@ -57,7 +57,7 @@ struct LayeredGraph {
     var incoming: [[Int]] = []
     var outgoing: [[Int]] = []
 
-    mutating func addNode(_ kind: NodeKind, width: Double = 0, height: Double = 0, layer: Int) -> Int {
+    mutating func addNode(_ kind: NodeKind, layer: Int, width: Double = 0, height: Double = 0) -> Int {
         var node = Node(kind: kind, width: width, height: height)
         node.layer = layer
         nodes.append(node)

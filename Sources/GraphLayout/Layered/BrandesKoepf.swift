@@ -120,7 +120,7 @@ struct BrandesKoepf {
                 for median in medians where align[node] == node {
                     let candidate = neighbors[median]
                     let upper = candidate.neighbor
-                    if !marked.contains(candidate.segment) && lastPosition < position[upper] {
+                    if !marked.contains(candidate.segment), lastPosition < position[upper] {
                         align[upper] = node
                         root[node] = root[upper]
                         align[node] = root[node]
@@ -174,17 +174,15 @@ struct BrandesKoepf {
         }
 
         // Longest path over the class graph. Relaxation also copes with any cycles.
-        var classShift: [Int: Double] = [:]
-        for node in 0..<count where root[node] == node {
-            classShift[sink[node]] = 0
-        }
-        for _ in 0..<(classShift.count + 1) {
+        var classShift = Array(repeating: 0.0, count: count)
+        let classCount = Set((0..<count).map { sink[root[$0]] }).count
+        for _ in 0..<(classCount + 1) {
             var changed = false
             for constraint in classConstraints {
                 let upperClass = sink[constraint.upperRoot]
                 let lowerClass = sink[constraint.lowerRoot]
-                let required = classShift[upperClass]! + y[constraint.upperRoot] + constraint.separation - y[constraint.lowerRoot]
-                if required > classShift[lowerClass]! + 1e-9 {
+                let required = classShift[upperClass] + y[constraint.upperRoot] + constraint.separation - y[constraint.lowerRoot]
+                if required > classShift[lowerClass] + 1e-9 {
                     classShift[lowerClass] = required
                     changed = true
                 }
@@ -196,7 +194,7 @@ struct BrandesKoepf {
 
         return (0..<count).map { node in
             let blockRoot = root[node]
-            let top = y[blockRoot] + classShift[sink[blockRoot]]! + innerShift[node]
+            let top = y[blockRoot] + classShift[sink[blockRoot]] + innerShift[node]
             return topDown ? top : -(top + graph.nodes[node].height)
         }
     }

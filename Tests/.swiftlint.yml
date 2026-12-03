@@ -1,0 +1,3 @@
+disabled_rules:
+  - force_unwrapping # Tests unwrap known results.
+  - identical_operands # Determinism tests compare two runs.

@@ -1,5 +1,5 @@
-import Testing
 @testable import GraphLayout
+import Testing
 
 private func overlaps(_ a: LayoutRect, _ b: LayoutRect) -> Bool {
     a.origin.x < b.origin.x + b.size.width && b.origin.x < a.origin.x + a.size.width
@@ -130,8 +130,8 @@ private func randomGraph(nodeCount: Int) -> SimpleLayoutGraph<Int> {
 private struct OffsetGraph: LayoutGraph {
     var layoutNodes: [String] { ["a", "b"] }
     var layoutEdges: [LayoutEdge<String>] { [.init(source: "a", target: "b", sourcePort: 0, targetPort: 3)] }
-    func layoutSize(of node: String) -> LayoutSize { LayoutSize(width: 100, height: 120) }
-    func layoutPortOffset(of node: String, port: Int, role: LayoutPortRole) -> Double? {
+    func layoutSize(of _: String) -> LayoutSize { LayoutSize(width: 100, height: 120) }
+    func layoutPortOffset(of _: String, port _: Int, role: LayoutPortRole) -> Double? {
         role == .input ? 90 : 15
     }
 }

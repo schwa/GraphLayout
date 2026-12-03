@@ -104,7 +104,7 @@ public struct TreeLayout: GraphLayoutAlgorithm, Sendable {
                     }
                 }
             }
-            order[node] = (order[children[node].first!] + order[children[node].last!]) / 2
+            order[node] = (order[children[node][0]] + order[children[node][children[node].count - 1]]) / 2
             merged[depth[node]] = (order[node] - halfExtent, order[node] + halfExtent)
             return merged
         }
@@ -112,10 +112,10 @@ public struct TreeLayout: GraphLayoutAlgorithm, Sendable {
         var forestHigh = -Double.infinity
         for root in roots {
             let contour = place(root)
-            let low = contour.values.map(\.low).min()!
+            let low = contour.values.map(\.low).min() ?? 0
             let offset = forestHigh.isFinite ? forestHigh + siblingSpacing - low : -low
             shift(root, by: offset)
-            forestHigh = contour.values.map(\.high).max()! + offset
+            forestHigh = (contour.values.map(\.high).max() ?? 0) + offset
         }
 
         let centers = (0..<count).map { direction.point(rank: levelCenter[depth[$0]], order: order[$0], rankTotal: rankTotal) }

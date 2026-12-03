@@ -35,32 +35,32 @@ public struct LayoutRect: Hashable, Sendable {
 #if canImport(CoreGraphics)
 import CoreGraphics
 
-public extension LayoutPoint {
-    init(_ point: CGPoint) {
+extension LayoutPoint {
+    public init(_ point: CGPoint) {
         self.init(x: Double(point.x), y: Double(point.y))
     }
 
-    var cgPoint: CGPoint {
+    public var cgPoint: CGPoint {
         CGPoint(x: x, y: y)
     }
 }
 
-public extension LayoutSize {
-    init(_ size: CGSize) {
+extension LayoutSize {
+    public init(_ size: CGSize) {
         self.init(width: Double(size.width), height: Double(size.height))
     }
 
-    var cgSize: CGSize {
+    public var cgSize: CGSize {
         CGSize(width: width, height: height)
     }
 }
 
-public extension LayoutRect {
-    init(_ rect: CGRect) {
+extension LayoutRect {
+    public init(_ rect: CGRect) {
         self.init(origin: LayoutPoint(rect.origin), size: LayoutSize(rect.size))
     }
 
-    var cgRect: CGRect {
+    public var cgRect: CGRect {
         CGRect(origin: origin.cgPoint, size: size.cgSize)
     }
 }

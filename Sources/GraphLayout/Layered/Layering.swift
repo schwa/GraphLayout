@@ -75,11 +75,11 @@ enum Layering {
             componentEdges[find(edge.from), default: []].append(edge)
         }
         for (root, nodes) in componentNodes where nodes.count > 1 {
-            var localIndex: [Int: Int] = [:]
+            var localIndex = Array(repeating: 0, count: nodeCount)
             for (index, node) in nodes.enumerated() {
                 localIndex[node] = index
             }
-            let localEdges = (componentEdges[root] ?? []).map { SimpleEdge(from: localIndex[$0.from]!, to: localIndex[$0.to]!) }
+            let localEdges = (componentEdges[root] ?? []).map { SimpleEdge(from: localIndex[$0.from], to: localIndex[$0.to]) }
             var ranks = nodes.map { layer[$0] }
             NetworkSimplex(nodeCount: nodes.count, edges: localEdges).solve(&ranks)
             let minimum = ranks.min() ?? 0
@@ -122,7 +122,7 @@ private struct NetworkSimplex {
             while let node = stack.popLast() {
                 for edge in incident[node] {
                     let other = edges[edge].from == node ? edges[edge].to : edges[edge].from
-                    if !inTree[other] && slack(edge, rank) == 0 {
+                    if !inTree[other], slack(edge, rank) == 0 {
                         inTree[other] = true
                         treeEdges.insert(edge)
                         treeSize += 1
@@ -187,9 +187,9 @@ private struct NetworkSimplex {
             }
             var cut = 0
             for edge in edges {
-                if tailSide[edge.from] && !tailSide[edge.to] {
+                if tailSide[edge.from], !tailSide[edge.to] {
                     cut += 1
-                } else if !tailSide[edge.from] && tailSide[edge.to] {
+                } else if !tailSide[edge.from], tailSide[edge.to] {
                     cut -= 1
                 }
             }

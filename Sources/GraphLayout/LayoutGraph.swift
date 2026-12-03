@@ -10,8 +10,8 @@ public protocol LayoutGraph {
     func layoutPortOffset(of node: NodeID, port: Int, role: LayoutPortRole) -> Double?
 }
 
-public extension LayoutGraph {
-    func layoutPortOffset(of node: NodeID, port: Int, role: LayoutPortRole) -> Double? {
+extension LayoutGraph {
+    public func layoutPortOffset(of _: NodeID, port _: Int, role _: LayoutPortRole) -> Double? {
         nil
     }
 }

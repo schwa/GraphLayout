@@ -106,13 +106,13 @@ struct EdgeRouter {
         // Dependency a -> b means a's vertical run goes left of b's.
         var dependencies: [SimpleEdge] = []
         for (firstIndex, first) in routed.enumerated() {
-            for second in routed[(firstIndex + 1)...] {
+            for (secondIndex, second) in routed.enumerated().dropFirst(firstIndex + 1) {
                 let a = hyperEdges[first]
                 let b = hyperEdges[second]
                 let aLeft = conflicts(a.outgoing, b.incoming) + 16 * (crossings(a.outgoing, b) + crossings(b.incoming, a))
                 let bLeft = conflicts(b.outgoing, a.incoming) + 16 * (crossings(b.outgoing, a) + crossings(a.incoming, b))
                 let localFirst = firstIndex
-                let localSecond = routed.firstIndex(of: second)!
+                let localSecond = secondIndex
                 if aLeft < bLeft {
                     dependencies.append(SimpleEdge(from: localFirst, to: localSecond))
                 } else if bLeft < aLeft {

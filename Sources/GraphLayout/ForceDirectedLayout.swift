@@ -86,7 +86,7 @@ public struct ForceDirectedLayout: GraphLayoutAlgorithm, Sendable {
     /// Pushes overlapping boxes apart along the axis of least overlap until none overlap.
     func removeOverlaps(x: inout [Double], y: inout [Double], sizes: [LayoutSize]) {
         let count = x.count
-        for _ in 0..<1000 {
+        for _ in 0..<1_000 {
             var moved = false
             for first in 0..<count {
                 for second in (first + 1)..<count {

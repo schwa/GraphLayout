@@ -1,5 +1,5 @@
-import Testing
 @testable import GraphLayout
+import Testing
 
 private func overlaps(_ a: LayoutRect, _ b: LayoutRect) -> Bool {
     a.origin.x < b.origin.x + b.size.width - 1e-6 && b.origin.x < a.origin.x + a.size.width - 1e-6
@@ -91,7 +91,7 @@ private func check(_ layout: GraphGeometry<Int>, nodeCount: Int) {
 
 @Test func forceDirectedRemovesOverlaps() {
     // One huge node among tiny ones: the starting spiral overlaps, and no iterations run to fix it.
-    var sizes: [Int: LayoutSize] = [0: LayoutSize(width: 1000, height: 1000)]
+    var sizes: [Int: LayoutSize] = [0: LayoutSize(width: 1_000, height: 1_000)]
     for node in 1..<10 {
         sizes[node] = LayoutSize(width: 10, height: 10)
     }
