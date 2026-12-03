@@ -40,6 +40,7 @@ struct IndexedGraph<NodeID: Hashable> {
     var ids: [NodeID] = []
     var sizes: [LayoutSize] = []
     var edges: [Edge?] = []
+    let portOffset: (Int, Int, LayoutPortRole) -> Double?
 
     init<Graph: LayoutGraph>(_ graph: Graph) where Graph.NodeID == NodeID {
         var indexByID: [NodeID: Int] = [:]
@@ -54,12 +55,21 @@ struct IndexedGraph<NodeID: Hashable> {
             }
             return Edge(source: source, target: target, sourcePort: edge.sourcePort, targetPort: edge.targetPort)
         }
+        let ids = ids
+        portOffset = { node, port, role in graph.layoutPortOffset(of: ids[node], port: port, role: role) }
     }
 
     var count: Int { ids.count }
 
-    /// Builds a result from node centers, shifting everything so the bounding box starts at the origin.
+    /// Builds geometry from node centers, shifting everything so the bounding box starts at the origin.
+    /// Without explicit routes, edges become straight lines between node centers.
     func makeGeometry(centers: [LayoutPoint], edgeRoutes: [[LayoutPoint]]? = nil, layers: [Int]? = nil) -> GraphGeometry<NodeID> {
+        let edgeRoutes = edgeRoutes ?? edges.map { edge in
+            guard let edge, edge.source != edge.target else {
+                return []
+            }
+            return [centers[edge.source], centers[edge.target]]
+        }
         var minX = Double.infinity, minY = Double.infinity
         var maxX = -Double.infinity, maxY = -Double.infinity
         for (center, size) in zip(centers, sizes) {
@@ -67,6 +77,12 @@ struct IndexedGraph<NodeID: Hashable> {
             minY = min(minY, center.y - size.height / 2)
             maxX = max(maxX, center.x + size.width / 2)
             maxY = max(maxY, center.y + size.height / 2)
+        }
+        for point in edgeRoutes.joined() {
+            minX = min(minX, point.x)
+            minY = min(minY, point.y)
+            maxX = max(maxX, point.x)
+            maxY = max(maxY, point.y)
         }
         if !minX.isFinite {
             minX = 0; minY = 0; maxX = 0; maxY = 0
@@ -77,7 +93,7 @@ struct IndexedGraph<NodeID: Hashable> {
             let origin = LayoutPoint(x: centers[index].x - size.width / 2 - minX, y: centers[index].y - size.height / 2 - minY)
             frames[id] = LayoutRect(origin: origin, size: size)
         }
-        let routes = (edgeRoutes ?? Array(repeating: [], count: edges.count)).map { route in
+        let routes = edgeRoutes.map { route in
             route.map { LayoutPoint(x: $0.x - minX, y: $0.y - minY) }
         }
         var layerMap: [NodeID: Int] = [:]

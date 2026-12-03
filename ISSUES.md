@@ -7,17 +7,19 @@ File format: <https://github.com/schwa/issues-format>
 ## 1: Layered layout: coordinate assignment is ad hoc, not Brandes–Köpf
 
 +++
-status: open
+status: closed
 priority: high
 kind: feature
 labels: effort:m, area:layered
 created: 2026-12-03T00:39:03Z
-updated: 2026-12-03T17:34:29Z
+updated: 2026-12-03T17:36:50Z
+closed: 2026-12-03T17:36:50Z
 +++
 
 LayeredLayout places nodes along the order axis with an iterative weighted least-squares pass. The standard Sugiyama step is Brandes–Köpf (four alignments, balanced), which gives straighter edges and more predictable results. Investigate whether it improves layouts of MaterialX-sized graphs (tens to a few hundred nodes).
 
 - `2026-12-03T17:34:29Z`: Related: #12 (ELK Layered port) would cover this.
+- `2026-12-03T17:36:50Z`: Brandes–Köpf placement implemented in Layered/BrandesKoepf.swift with tests.
 
 ---
 

@@ -5,12 +5,26 @@ public protocol LayoutGraph {
     var layoutNodes: [NodeID] { get }
     var layoutEdges: [LayoutEdge<NodeID>] { get }
     func layoutSize(of node: NodeID) -> LayoutSize
+    /// Where a port sits along its side of the node, measured from the start of that side
+    /// (the top edge for horizontal layouts, the left edge for vertical ones). Nil spreads ports evenly by index.
+    func layoutPortOffset(of node: NodeID, port: Int, role: LayoutPortRole) -> Double?
+}
+
+public extension LayoutGraph {
+    func layoutPortOffset(of node: NodeID, port: Int, role: LayoutPortRole) -> Double? {
+        nil
+    }
+}
+
+/// Inputs are edge targets (`targetPort`); outputs are edge sources (`sourcePort`).
+public enum LayoutPortRole: Hashable, Sendable {
+    case input, output
 }
 
 public struct LayoutEdge<NodeID: Hashable>: Hashable {
     public var source: NodeID
     public var target: NodeID
-    /// Optional port indices. Used only to order nodes so edges cross less; 0 is the first port along the node's side.
+    /// Optional port indices; 0 is the first port along the node's side. Edges with no port attach to the side's center.
     public var sourcePort: Int?
     public var targetPort: Int?
 
