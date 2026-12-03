@@ -292,16 +292,19 @@ There is no .swiftlint.yml. swiftlint lint --strict reports 219 violations with 
 ## 18: No CI workflow
 
 +++
-status: open
+status: closed
 priority: medium
 kind: task
 labels: effort:xs, publish-readiness
 depends: 17
 created: 2026-12-03T17:47:29Z
-updated: 2026-12-03T17:48:14Z
+updated: 2026-12-03T17:54:02Z
+closed: 2026-12-03T17:54:02Z
 +++
 
 There is no .github/workflows/swift.yml; project ci check reports it missing.
+
+- `2026-12-03T17:54:02Z`: Added .github/workflows/swift.yml via project ci setup --warnings-as-errors.
 
 ---
 
