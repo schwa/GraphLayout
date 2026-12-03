@@ -2,10 +2,12 @@ import Foundation
 
 /// Places nodes in input order around a circle, starting at the top and going clockwise (y down).
 public struct CircularLayout: GraphLayoutAlgorithm, Sendable {
+    /// The minimum gap between neighboring nodes on the circle.
     public var spacing: Double
     /// Minimum radius. The radius grows as needed so nodes don't overlap.
     public var minimumRadius: Double
 
+    /// Creates a circular layout.
     public init(spacing: Double = 20, minimumRadius: Double = 0) {
         self.spacing = spacing
         self.minimumRadius = minimumRadius

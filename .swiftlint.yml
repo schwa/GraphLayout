@@ -113,7 +113,7 @@ only_rules:
   - local_doc_comment
   - lower_acl_than_parent
   - mark
-#  - missing_docs # 17 violations (#15)
+  - missing_docs
   - modifier_order
   - multiline_arguments
   - multiline_arguments_brackets

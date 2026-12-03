@@ -1,9 +1,21 @@
+/// An algorithm that places the nodes and routes the edges of a graph.
+///
+/// All layouts are deterministic: the same graph gives the same geometry.
 public protocol GraphLayoutAlgorithm {
+    /// Returns node frames and edge routes for a graph.
     func layout<Graph: LayoutGraph>(_ graph: Graph) -> GraphGeometry<Graph.NodeID>
 }
 
+/// The direction of flow in a layered or tree layout.
 public enum LayoutDirection: Sendable {
-    case leftToRight, rightToLeft, topToBottom, bottomToTop
+    /// Flow goes from left to right.
+    case leftToRight
+    /// Flow goes from right to left.
+    case rightToLeft
+    /// Flow goes from top to bottom.
+    case topToBottom
+    /// Flow goes from bottom to top.
+    case bottomToTop
 
     var isHorizontal: Bool {
         self == .leftToRight || self == .rightToLeft

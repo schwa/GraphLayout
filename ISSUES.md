@@ -245,15 +245,18 @@ README.md has no pitch, features, requirements (macOS 15, Swift 6), installation
 ## 15: Most public symbols lack doc comments
 
 +++
-status: open
+status: closed
 priority: medium
 kind: documentation
 labels: effort:m, publish-readiness
 created: 2026-12-03T17:47:29Z
-updated: 2026-12-03T17:48:14Z
+updated: 2026-12-03T17:55:45Z
+closed: 2026-12-03T17:55:45Z
 +++
 
 Roughly 64 public declarations have no /// summary. Main types (LayeredLayout, LayoutGraph, GraphGeometry, GraphLayoutAlgorithm) have no overview or example.
+
+- `2026-12-03T17:55:45Z`: Documented all public symbols; overviews and examples on LayoutGraph, LayeredLayout, GraphGeometry, GraphLayoutAlgorithm. missing_docs is now enabled for Sources.
 
 ---
 

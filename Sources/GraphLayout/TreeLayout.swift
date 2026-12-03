@@ -1,12 +1,16 @@
 /// Tidy tree layout. Builds a spanning forest from roots (nodes with no incoming edges, then any unvisited node);
 /// edges outside the forest are ignored for placement. Each parent is centered over its children.
 public struct TreeLayout: GraphLayoutAlgorithm, Sendable {
+    /// The direction from roots to leaves.
     public var direction: LayoutDirection
+    /// The gap between levels.
     public var levelSpacing: Double
+    /// The minimum gap between neighboring subtrees.
     public var siblingSpacing: Double
     /// Edges point from child to parent (e.g. dataflow into an output node) instead of parent to child.
     public var edgesPointToParent: Bool
 
+    /// Creates a tree layout.
     public init(direction: LayoutDirection = .topToBottom, levelSpacing: Double = 40, siblingSpacing: Double = 20, edgesPointToParent: Bool = false) {
         self.direction = direction
         self.levelSpacing = levelSpacing

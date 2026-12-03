@@ -1,3 +1,4 @@
 disabled_rules:
   - force_unwrapping # Tests unwrap known results.
   - identical_operands # Determinism tests compare two runs.
+  - missing_docs # Tests need no docs.

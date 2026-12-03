@@ -2,8 +2,10 @@
 public struct GridLayout: GraphLayoutAlgorithm, Sendable {
     /// Number of columns. Nil picks a roughly square grid.
     public var columns: Int?
+    /// The gap between rows and between columns.
     public var spacing: Double
 
+    /// Creates a grid layout.
     public init(columns: Int? = nil, spacing: Double = 20) {
         self.columns = columns
         self.spacing = spacing

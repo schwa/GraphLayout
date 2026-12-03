@@ -5,9 +5,12 @@ import Foundation
 public struct ForceDirectedLayout: GraphLayoutAlgorithm, Sendable {
     /// Preferred gap between connected nodes' edges.
     public var edgeLength: Double
+    /// The number of simulation steps.
     public var iterations: Int
+    /// The minimum gap between nodes after overlap removal.
     public var spacing: Double
 
+    /// Creates a force-directed layout.
     public init(edgeLength: Double = 60, iterations: Int = 300, spacing: Double = 10) {
         self.edgeLength = edgeLength
         self.iterations = iterations

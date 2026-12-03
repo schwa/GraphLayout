@@ -1,8 +1,18 @@
 /// Sugiyama-style layered layout for directed graphs with ports.
-/// Pipeline: cycle breaking, layering, crossing minimization, Brandes–Köpf placement, edge routing.
+///
+/// The layout runs these phases: cycle breaking, layering, crossing minimization,
+/// Brandes–Köpf placement, and edge routing. Edges flow along ``direction``.
+/// Ports set by ``LayoutEdge/sourcePort`` and ``LayoutEdge/targetPort`` sit on the
+/// node sides that face along the flow.
+///
+/// ```swift
+/// let geometry = LayeredLayout(direction: .topToBottom, edgeRouting: .polyline).layout(graph)
+/// ```
 public struct LayeredLayout: GraphLayoutAlgorithm, Sendable {
+    /// The direction that edges flow in.
     public typealias Direction = LayoutDirection
 
+    /// How the layout removes cycles before it assigns layers.
     public enum CycleBreakingStrategy: Sendable {
         /// Eades–Lin–Smyth heuristic; reverses few edges.
         case greedy
@@ -10,6 +20,7 @@ public struct LayeredLayout: GraphLayoutAlgorithm, Sendable {
         case depthFirst
     }
 
+    /// How the layout assigns nodes to layers.
     public enum LayeringStrategy: Sendable {
         /// Minimizes total edge length (Gansner et al.).
         case networkSimplex
@@ -19,24 +30,37 @@ public struct LayeredLayout: GraphLayoutAlgorithm, Sendable {
         case longestPathToSinks
     }
 
+    /// The shape of edge routes.
     public enum EdgeRoutingStrategy: Sendable {
+        /// Horizontal and vertical segments only.
         case orthogonal
+        /// Straight segments through the edge's bend points.
         case polyline
     }
 
+    /// The direction that edges flow in.
     public var direction: Direction
+    /// How the layout removes cycles.
     public var cycleBreaking: CycleBreakingStrategy
+    /// How the layout assigns nodes to layers.
     public var layering: LayeringStrategy
+    /// The shape of edge routes.
     public var edgeRouting: EdgeRoutingStrategy
     /// Minimum gap between layers. Orthogonal routing widens gaps that need more room.
     public var rankSpacing: Double
+    /// The gap between neighboring nodes in a layer.
     public var nodeSpacing: Double
     /// Gap between parallel edges, and between edges and nodes.
     public var edgeSpacing: Double
+    /// The number of crossing-minimization runs. Runs after the first start from a shuffled order,
+    /// and the layout keeps the run with the fewest crossings.
     public var crossingMinimizationRestarts: Int
+    /// Whether a final pass swaps neighboring nodes when that removes crossings.
     public var greedySwitch: Bool
+    /// The seed for the randomized restarts. The same seed gives the same layout.
     public var randomSeed: UInt64
 
+    /// Creates a layered layout.
     public init(
         direction: Direction = .leftToRight,
         cycleBreaking: CycleBreakingStrategy = .greedy,
