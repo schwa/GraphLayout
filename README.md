@@ -47,6 +47,10 @@ print(geometry.edgeRoutes)
 print(geometry.size)
 ```
 
+## Example App
+
+`Examples/GraphLayoutDemo` is a SwiftUI app that shows every algorithm on sample graphs, with live settings.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
