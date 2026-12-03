@@ -211,15 +211,18 @@ Notes:
 ## 13: .gitignore does not ignore .swiftpm and .xcb-cache.json
 
 +++
-status: open
+status: closed
 priority: low
 kind: task
 labels: effort:xs, publish-readiness
 created: 2026-12-03T17:47:29Z
-updated: 2026-12-03T17:48:14Z
+updated: 2026-12-03T17:55:50Z
+closed: 2026-12-03T17:55:50Z
 +++
 
 Both show up as untracked files.
+
+- `2026-12-03T17:55:50Z`: Added .swiftpm/ and .xcb-cache.json to .gitignore.
 
 ---
 
