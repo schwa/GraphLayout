@@ -226,17 +226,19 @@ Both show up as untracked files.
 ## 14: README is only a title
 
 +++
-status: open
+status: closed
 priority: medium
 kind: documentation
 labels: effort:s, publish-readiness
 created: 2026-12-03T17:47:29Z
-updated: 2026-12-03T17:48:14Z
+updated: 2026-12-03T17:54:25Z
+closed: 2026-12-03T17:54:25Z
 +++
 
 README.md has no pitch, features, requirements (macOS 15, Swift 6), installation snippet, usage example, documentation link, or license section.
 
 - `2026-12-03T17:48:14Z`: Related: #20 (release tag) — installation snippet needs a real from: version.
+- `2026-12-03T17:54:25Z`: README now has features, requirements, installation, usage (mirrored by readmeUsageSample test), and license. No Documentation section yet: no hosted docs (#19). Installation from: 0.1.0 assumes #20.
 
 ---
 

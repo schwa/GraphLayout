@@ -121,3 +121,18 @@ import CoreGraphics
     #expect(layoutRect.cgRect == rect)
 }
 #endif
+
+@Test func readmeUsageSample() {
+    let graph = SimpleLayoutGraph(
+        nodes: ["a", "b", "c"],
+        edges: [
+            LayoutEdge(source: "a", target: "b"),
+            LayoutEdge(source: "a", target: "c"),
+        ],
+        defaultSize: LayoutSize(width: 120, height: 40)
+    )
+    let geometry = LayeredLayout(direction: .leftToRight).layout(graph)
+    #expect(geometry.nodeFrames.count == 3)
+    #expect(geometry.edgeRoutes.count == 2)
+    #expect(geometry.size.width > 0)
+}
