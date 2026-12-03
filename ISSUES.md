@@ -350,3 +350,21 @@ The repo has no version tag, so a from: version in a Package.swift dependency ca
 - `2026-12-03T18:03:23Z`: Tagged 0.1.0.
 
 ---
+
+## 21: LayeredLayout cannot target an aspect ratio; long chains make very wide layouts
+
++++
+status: new
+priority: medium
+kind: feature
+labels: area:layered,effort:m
+created: 2026-12-03T21:57:27Z
++++
+
+LayeredLayout places every rank in its own column (for leftToRight). A graph with a long dependency chain therefore becomes a very wide, shallow strip regardless of the space it will be shown in. There is no option to prefer a target aspect ratio or a maximum width (for example by wrapping long chains, or by trading rank spacing against node spacing).
+
+Seen in MetalSprocketsMaterialX's MaterialXEditor (its issue #105): a ~20-node MaterialX graph with a ~12-rank chain lays out about 6:1 and is unreadable at zoom-to-fit.
+
+Expected: a way to ask LayeredLayout for layouts closer to a given aspect ratio.
+
+---
