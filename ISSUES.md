@@ -335,16 +335,18 @@ There is no docc.yml, docc-check.yml, or .spi.yml.
 ## 20: No release tag
 
 +++
-status: open
+status: closed
 priority: low
 kind: task
 labels: effort:xs, publish-readiness
 created: 2026-12-03T17:47:29Z
-updated: 2026-12-03T17:48:14Z
+updated: 2026-12-03T18:03:23Z
+closed: 2026-12-03T18:03:23Z
 +++
 
 The repo has no version tag, so a from: version in a Package.swift dependency cannot resolve.
 
 - `2026-12-03T17:48:14Z`: Related: #14 (README installation snippet).
+- `2026-12-03T18:03:23Z`: Tagged 0.1.0.
 
 ---
