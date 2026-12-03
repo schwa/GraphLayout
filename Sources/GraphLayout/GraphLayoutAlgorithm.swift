@@ -14,10 +14,6 @@ public enum LayoutDirection: Sendable {
         isHorizontal ? (size.width, size.height) : (size.height, size.width)
     }
 
-    func size(rank: Double, order: Double) -> LayoutSize {
-        isHorizontal ? LayoutSize(width: rank, height: order) : LayoutSize(width: order, height: rank)
-    }
-
     func point(rank: Double, order: Double, rankTotal: Double) -> LayoutPoint {
         switch self {
         case .leftToRight: LayoutPoint(x: rank, y: order)
