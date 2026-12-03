@@ -1,0 +1,207 @@
+# ISSUES.md
+
+File format: <https://github.com/schwa/issues-format>
+
+---
+
+## 1: Layered layout: coordinate assignment is ad hoc, not Brandes–Köpf
+
++++
+status: open
+priority: high
+kind: feature
+labels: effort:m, area:layered
+created: 2026-12-03T00:39:03Z
+updated: 2026-12-03T17:34:29Z
++++
+
+LayeredLayout places nodes along the order axis with an iterative weighted least-squares pass. The standard Sugiyama step is Brandes–Köpf (four alignments, balanced), which gives straighter edges and more predictable results. Investigate whether it improves layouts of MaterialX-sized graphs (tens to a few hundred nodes).
+
+- `2026-12-03T17:34:29Z`: Related: #12 (ELK Layered port) would cover this.
+
+---
+
+## 2: Layered layout: ports affect ordering only, not geometry
+
++++
+status: open
+priority: high
+kind: feature
+labels: effort:l, area:layered, breaking
+created: 2026-12-03T00:39:03Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Port indices on LayoutEdge only influence crossing reduction. There is no notion of port position on a node side, fixed port order constraints (as in ELK portConstraints=FIXED_ORDER), or port-aware edge endpoints. Node editors such as MaterialX need edges to land on specific sockets.
+
+- `2026-12-03T17:34:29Z`: Related: #12 (ELK Layered port) would cover this.
+
+---
+
+## 3: No layout stability across edits
+
++++
+status: open
+priority: high
+kind: feature
+labels: effort:l, area:layered
+created: 2026-12-03T00:39:03Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Every layout call starts from scratch. In an editor, a small change (add/remove one node or edge) can move unrelated nodes, which is jarring. Investigate interactive strategies: using existing positions as hints for layering and ordering (like ELK INTERACTIVE), or laying out only new nodes.
+
+- `2026-12-03T17:34:29Z`: Related: #12 (ELK Layered port) would cover this.
+- `2026-12-03T17:34:29Z`: Related: #4 (pinned nodes).
+
+---
+
+## 4: No support for pinned or pre-positioned nodes
+
++++
+status: open
+priority: medium
+kind: feature
+labels: effort:m, area:core
+created: 2026-12-03T00:39:03Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Callers cannot fix some nodes in place (user-dragged nodes, MaterialX xpos/ypos) and have the algorithm work around them. Applies to layered and force-directed layouts.
+
+- `2026-12-03T17:34:29Z`: Related: #3 (layout stability); pinned nodes are one route to it.
+
+---
+
+## 5: No compound / nested node support
+
++++
+status: open
+priority: medium
+kind: feature
+labels: effort:xl, area:core, breaking
+created: 2026-12-03T00:39:04Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Graphs with nested subgraphs (MaterialX <nodegraph>, clusters) cannot be expressed. LayoutGraph has no parent/child containment, and no algorithm lays out children inside a parent's bounds (like ELK hierarchyHandling=INCLUDE_CHILDREN or fCoSE compound layouts).
+
+- `2026-12-03T17:34:29Z`: Related: #12 (ELK Layered port) would cover this.
+
+---
+
+## 6: No orthogonal edge routing
+
++++
+status: open
+priority: low
+kind: feature
+labels: effort:l, area:layered
+created: 2026-12-03T00:39:04Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Edge routes are polylines through dummy nodes only. There is no orthogonal (right-angle) routing for schematic-style diagrams, as offered by ELK Layered and OGDF.
+
+- `2026-12-03T17:34:29Z`: Related: #12 (ELK Layered port) would cover this.
+
+---
+
+## 7: Force-directed layout uses Fruchterman–Reingold; investigate stress (SGD) layout
+
++++
+status: open
+priority: medium
+kind: enhancement
+labels: effort:m, area:force
+created: 2026-12-03T00:39:04Z
+updated: 2026-12-03T17:34:29Z
++++
+
+ForceDirectedLayout is classic FR with an O(n²) step and a post-pass to remove overlaps. Stress majorization via SGD (Zheng et al. 2018) reportedly reaches better minima faster and preserves graph distances. Graphviz neato is stress-based.
+
+---
+
+## 8: No radial layout
+
++++
+status: open
+priority: low
+kind: feature
+labels: effort:s, area:radial
+created: 2026-12-03T00:39:04Z
+updated: 2026-12-03T17:34:29Z
++++
+
+There is no radial layout (Graphviz twopi): nodes on concentric circles around a root by graph distance.
+
+---
+
+## 9: Disconnected components are not packed
+
++++
+status: open
+priority: medium
+kind: feature
+labels: effort:m, area:core
+created: 2026-12-03T00:39:04Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Layered and force-directed layouts treat disconnected components as one graph. Components interleave in layers or drift apart. Investigate laying out components separately and packing them (Graphviz osage-style packing).
+
+---
+
+## 10: No constraint-based layout
+
++++
+status: open
+priority: low
+kind: feature
+labels: effort:xl, area:constraints
+created: 2026-12-03T00:39:04Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Callers cannot express alignment, separation, or grouping constraints (as in WebCoLa / libcola IPSep-CoLa).
+
+---
+
+## 11: Layouts do not scale to large graphs
+
++++
+status: open
+priority: low
+kind: enhancement
+labels: effort:l, area:force, area:layered
+created: 2026-12-03T00:39:04Z
+updated: 2026-12-03T17:34:29Z
++++
+
+ForceDirectedLayout is O(n²) per iteration and crossing counting in LayeredLayout is O(E²) per layer pair. Multilevel approaches (sfdp, ForceAtlas2 with Barnes–Hut) would be needed for thousands of nodes. Low priority: target graphs are small.
+
+- `2026-12-03T17:34:29Z`: Related: #7 (stress/SGD layout).
+
+---
+
+## 12: Port ELK Layered (elkjs / Eclipse Layout Kernel) to Swift
+
++++
+status: open
+priority: high
+kind: feature
+labels: effort:xl, area:layered
+created: 2026-12-03T02:21:39Z
+updated: 2026-12-03T17:34:29Z
++++
+
+Port the ELK Layered algorithm from the Eclipse Layout Kernel (Java source; elkjs is its GWT-transpiled JS build) to Swift, as a pure-Swift algorithm conforming to GraphLayoutAlgorithm. No JavaScript dependency.
+
+ELK Layered covers several open issues: Brandes–Köpf coordinates (#1), port constraints and port geometry (#2), interactive/stable layout (#3), compound nodes via hierarchyHandling (#5), and orthogonal/spline edge routing (#6).
+
+Notes:
+- ELK is EPL-2.0 licensed; check license implications of a port.
+- ELK Layered is large; scope which phases and options are needed for MaterialX-sized graphs.
+- elkjs can serve as a reference to compare output against.
+
+---
