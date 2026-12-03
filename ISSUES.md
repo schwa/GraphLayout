@@ -269,10 +269,10 @@ Roughly 64 public declarations have no /// summary. Main types (LayeredLayout, L
 status: open
 priority: low
 kind: task
-labels: effort:xs, publish-readiness
+labels: effort:xs, publish-readiness, deferred
 depends: 15
 created: 2026-12-03T17:47:29Z
-updated: 2026-12-03T17:48:14Z
+updated: 2026-12-03T17:57:08Z
 +++
 
 swift package generate-documentation fails: the swift-docc-plugin dependency is missing, so DocC warnings cannot be checked.
