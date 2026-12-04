@@ -354,11 +354,13 @@ The repo has no version tag, so a from: version in a Package.swift dependency ca
 ## 21: LayeredLayout cannot target an aspect ratio; long chains make very wide layouts
 
 +++
-status: new
+status: closed
 priority: medium
 kind: feature
-labels: area:layered,effort:m
+labels: area:layered, effort:m
 created: 2026-12-03T21:57:27Z
+updated: 2026-12-04T01:45:36Z
+closed: 2026-12-04T01:45:36Z
 +++
 
 LayeredLayout places every rank in its own column (for leftToRight). A graph with a long dependency chain therefore becomes a very wide, shallow strip regardless of the space it will be shown in. There is no option to prefer a target aspect ratio or a maximum width (for example by wrapping long chains, or by trading rank spacing against node spacing).

@@ -1,3 +1,4 @@
+import Foundation
 @testable import GraphLayout
 import Testing
 
@@ -173,6 +174,58 @@ func directionsAndNoOverlaps(direction: LayeredLayout.Direction) {
 @Test func deterministic() {
     let graph = randomGraph(nodeCount: 20)
     #expect(LayeredLayout().layout(graph).nodeFrames == LayeredLayout().layout(graph).nodeFrames)
+}
+
+private func chain(_ count: Int) -> SimpleLayoutGraph<Int> {
+    let edges = (0..<count - 1).map { LayoutEdge(source: $0, target: $0 + 1) }
+    var sizes: [Int: LayoutSize] = [:]
+    for node in 0..<count {
+        sizes[node] = LayoutSize(width: 60, height: 40)
+    }
+    return SimpleLayoutGraph(nodes: Array(0..<count), edges: edges, sizes: sizes)
+}
+
+@Test(arguments: [LayoutDirection.leftToRight, .rightToLeft, .topToBottom, .bottomToTop], [LayeredLayout.EdgeRoutingStrategy.orthogonal, .polyline])
+func wrappingApproachesTargetAspectRatio(direction: LayoutDirection, routing: LayeredLayout.EdgeRoutingStrategy) {
+    let graph = chain(12)
+    let unwrapped = LayeredLayout(direction: direction, edgeRouting: routing).layout(graph)
+    let wrapped = LayeredLayout(direction: direction, edgeRouting: routing, targetAspectRatio: 1).layout(graph)
+    func error(_ size: LayoutSize) -> Double { abs(log(size.width / size.height)) }
+    #expect(error(wrapped.size) < error(unwrapped.size))
+    #expect(error(wrapped.size) < log(2))
+    assertNoOverlaps(wrapped)
+    #expect(Set(wrapped.layers.values).count == 12)
+    // Each route still starts at its source and ends at its target.
+    for (index, route) in wrapped.edgeRoutes.enumerated() {
+        let source = wrapped.nodeFrames[index]!, target = wrapped.nodeFrames[index + 1]!
+        #expect(route.count >= 2)
+        func touches(_ point: LayoutPoint, _ rect: LayoutRect) -> Bool {
+            point.x >= rect.origin.x - 1e-6 && point.x <= rect.origin.x + rect.size.width + 1e-6
+                && point.y >= rect.origin.y - 1e-6 && point.y <= rect.origin.y + rect.size.height + 1e-6
+        }
+        #expect(touches(route.first!, source))
+        #expect(touches(route.last!, target))
+    }
+}
+
+@Test func orthogonalWrappedRoutesAvoidNodes() {
+    let graph = randomGraph(nodeCount: 24)
+    let layout = LayeredLayout(targetAspectRatio: 1).layout(graph)
+    assertNoOverlaps(layout)
+    for (index, route) in layout.edgeRoutes.enumerated() {
+        let edge = graph.layoutEdges[index]
+        for (a, b) in zip(route, route.dropFirst()) {
+            #expect(near(a.x, b.x) || near(a.y, b.y))
+            for (id, frame) in layout.nodeFrames where id != edge.source && id != edge.target {
+                #expect(!segment(a, b, crossesInteriorOf: frame))
+            }
+        }
+    }
+}
+
+@Test func noTargetAspectRatioDoesNotWrap() {
+    let layout = LayeredLayout(targetAspectRatio: nil).layout(chain(12))
+    #expect(layout.size.height == 40)
 }
 
 @Test func emptyGraph() {

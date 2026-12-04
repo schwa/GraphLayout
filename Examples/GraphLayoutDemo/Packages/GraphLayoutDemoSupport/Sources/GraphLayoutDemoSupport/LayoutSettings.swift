@@ -20,6 +20,8 @@ public struct LayoutSettings: Hashable, Sendable {
     public var rankSpacing = 60.0
     public var nodeSpacing = 24.0
     public var edgeSpacing = 10.0
+    public var wraps = false
+    public var targetAspectRatio = 1.0
 
     public init() {}
 
@@ -40,7 +42,8 @@ public struct LayoutSettings: Hashable, Sendable {
                 edgeRouting: edgeRouting,
                 rankSpacing: rankSpacing,
                 nodeSpacing: nodeSpacing,
-                edgeSpacing: edgeSpacing
+                edgeSpacing: edgeSpacing,
+                targetAspectRatio: wraps ? targetAspectRatio : nil
             )
         case .tree:
             TreeLayout(direction: direction, levelSpacing: rankSpacing, siblingSpacing: nodeSpacing)

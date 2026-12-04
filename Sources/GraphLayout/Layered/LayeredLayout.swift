@@ -59,6 +59,9 @@ public struct LayeredLayout: GraphLayoutAlgorithm, Sendable {
     public var greedySwitch: Bool
     /// The seed for the randomized restarts. The same seed gives the same layout.
     public var randomSeed: UInt64
+    /// Preferred width / height. When set, the layout wraps runs of layers into stacked rows
+    /// (columns for vertical directions) to get close to it. `nil` never wraps.
+    public var targetAspectRatio: Double?
 
     /// Creates a layered layout.
     public init(
@@ -71,7 +74,8 @@ public struct LayeredLayout: GraphLayoutAlgorithm, Sendable {
         edgeSpacing: Double = 10,
         crossingMinimizationRestarts: Int = 7,
         greedySwitch: Bool = true,
-        randomSeed: UInt64 = 1
+        randomSeed: UInt64 = 1,
+        targetAspectRatio: Double? = nil
     ) {
         self.direction = direction
         self.cycleBreaking = cycleBreaking
@@ -83,6 +87,7 @@ public struct LayeredLayout: GraphLayoutAlgorithm, Sendable {
         self.crossingMinimizationRestarts = crossingMinimizationRestarts
         self.greedySwitch = greedySwitch
         self.randomSeed = randomSeed
+        self.targetAspectRatio = targetAspectRatio
     }
 
     public func layout<Graph: LayoutGraph>(_ graph: Graph) -> GraphGeometry<Graph.NodeID> {
@@ -104,6 +109,10 @@ public struct LayeredLayout: GraphLayoutAlgorithm, Sendable {
             layered.nodes[node].y = y[node]
         }
         EdgeRouter(configuration: self).route(&layered)
+        if let targetAspectRatio {
+            let rankOverOrder = direction.isHorizontal ? targetAspectRatio : 1 / targetAspectRatio
+            Wrapper(edgeSpacing: edgeSpacing, chunkSpacing: rankSpacing).wrap(&layered, aspectRatio: rankOverOrder)
+        }
 
         let routes = layered.routes.map { layered.polyline(for: $0) }
         var rankTotal = layered.nodes.reduce(0) { max($0, $1.x + $1.width) }

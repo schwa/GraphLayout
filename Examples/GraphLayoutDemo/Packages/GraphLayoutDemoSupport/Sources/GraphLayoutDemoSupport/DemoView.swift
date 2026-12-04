@@ -103,6 +103,10 @@ struct SettingsForm: View {
                 Text("Greedy").tag(LayeredLayout.CycleBreakingStrategy.greedy)
                 Text("Depth First").tag(LayeredLayout.CycleBreakingStrategy.depthFirst)
             }
+            Toggle("Wrap to Aspect Ratio", isOn: $settings.wraps)
+            if settings.wraps {
+                LabeledSlider(title: "Aspect Ratio", value: $settings.targetAspectRatio, range: 0.25...4, fractionLength: 2)
+            }
         }
     }
 
@@ -145,13 +149,14 @@ struct LabeledSlider: View {
     let title: String
     @Binding var value: Double
     let range: ClosedRange<Double>
+    var fractionLength = 0
 
     var body: some View {
         LabeledContent {
             Slider(value: $value, in: range)
         } label: {
             Text(title)
-            Text(value, format: .number.precision(.fractionLength(0)))
+            Text(value, format: .number.precision(.fractionLength(fractionLength)))
         }
     }
 }
